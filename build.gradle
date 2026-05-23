@@ -2,6 +2,9 @@ plugins {
     id 'java'
 }
 
+compileJava.options.encoding = 'UTF-8'
+compileTestJava.options.encoding = 'UTF-8'
+
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 
@@ -10,17 +13,21 @@ repositories {
 }
 
 dependencies {
+
+    testImplementation 'org.slf4j:slf4j-simple:2.0.16'
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
-    testImplementation("io.rest-assured:rest-assured:4.4.0")
-    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
-    testImplementation("org.projectlombok:lombok:1.18.40")
-    testImplementation("org.assertj:assertj-core:3.27.6")
-    implementation("org.slf4j:slf4j-api:2.0.16")
-}
+    testImplementation 'org.assertj:assertj-core:3.27.6'
 
+    implementation 'io.rest-assured:rest-assured:4.4.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+    implementation 'org.projectlombok:lombok:1.18.40'
+
+    annotationProcessor 'org.projectlombok:lombok:1.18.40'
+
+    implementation 'org.slf4j:slf4j-api:2.0.16'
+}
 
 test {
     useJUnitPlatform()
 }
-

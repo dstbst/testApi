@@ -1,9 +1,8 @@
 package com.mycompany.booking.base;
 
 import com.mycompany.booking.client.AuthClient;
-import com.mycompany.booking.client.BookingClient;
+import com.mycompany.booking.client.OrdersClient;
 import com.mycompany.booking.config.TestConfig;
-import com.mycompany.booking.utils.TestDataGenerator;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.slf4j.Logger;
@@ -15,35 +14,29 @@ public class BaseTest {
     protected static final Logger log = LoggerFactory.getLogger(BaseTest.class);
     protected static TestConfig config;
     protected static AuthClient authClient;
-    protected static String authToken;
+    protected static Integer courierId;
 
-    protected BookingClient bookingClient;
+    protected OrdersClient ordersClient;
 
     @BeforeAll
     static void globalSetup() {
-        // Инициализация конфигурации
         config = TestConfig.getInstance();
         authClient = new AuthClient();
 
-        // Получаем токен с явной проверкой
-        authToken = authClient.getToken(
-                config.getAuthUsername(),
-                config.getAuthPassword()
-        );
+        // Логинимся и получаем ID курьера
+        courierId = authClient.login(config.getAuthUsername(), config.getAuthPassword());
 
-        // Проверяем, что токен получен (обработка ошибок)
-        assertThat(authToken)
-                .as("Auth token should not be null or empty")
-                .isNotNull()
-                .isNotEmpty();
+        assertThat(courierId)
+                .as("Courier ID should not be null")
+                .isNotNull();
 
-        log.info("Successfully obtained auth token");
+        log.info("Successfully logged in as courier with ID: {}", courierId);
     }
 
     @BeforeEach
     void testSetup() {
-        // Каждый тест получает новый клиент с токеном
-        bookingClient = new BookingClient(authToken);
+        // Создаём клиента заказов с ID курьера (для авторизованных запросов)
+        ordersClient = new OrdersClient(String.valueOf(courierId));
         log.info("Starting test: {}", this.getClass().getSimpleName());
     }
 }

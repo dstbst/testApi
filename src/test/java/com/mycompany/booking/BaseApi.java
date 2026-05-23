@@ -7,8 +7,6 @@ import io.restassured.specification.RequestSpecification;
 import static io.restassured.RestAssured.given;
 
 public class BaseApi {
-//https://restful-booker.herokuapp.com/apidoc/index.html
-
     protected static String BASE_URL = "https://restful-booker.herokuapp.com";
     protected static String userToken;
     protected static RequestSpecification reqSpec;
@@ -36,33 +34,32 @@ public class BaseApi {
     public static RequestSpecification givenAuth(String token) {
         return given()
                 .spec(reqSpec)
-                .header("Authorization", "Bearer" + token);
+                .cookie("token", token);  // ← ИСПРАВЛЕНО: вместо Bearer используем Cookie
     }
 
     public static class LoginRequest {
         private String username;
-        private String userpassword;
+        private String password;  // ← ИСПРАВЛЕНО: было userpassword
 
-        public LoginRequest(String username, String userpassword) {
+        public LoginRequest(String username, String password) {
             this.username = username;
-            this.userpassword = userpassword;
+            this.password = password;
         }
 
-        public String getUserName() {
+        public String getUsername() {
             return username;
         }
 
-        public void setUserName(String username) {
+        public void setUsername(String username) {
             this.username = username;
         }
 
-        public String getUserPassword() {
-            return userpassword;
+        public String getPassword() {
+            return password;
         }
 
-        public void setUserPassword(String userpassword) {
-            this.userpassword = userpassword;
+        public void setPassword(String password) {
+            this.password = password;
         }
     }
-
 }
